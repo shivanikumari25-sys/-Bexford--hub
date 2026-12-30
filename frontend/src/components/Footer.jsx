@@ -3,8 +3,10 @@ import React from "react";
 import { Link } from "react-router-dom";
 import "./Footer.css";
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 function Footer() {
-  const currentYear = new Date().getFullYear();
+  const currentYear = CURRENT_YEAR;
 
   return (
     <footer className="footer">
@@ -47,7 +49,7 @@ function Footer() {
             <li><Link to="/">Home</Link></li>
             <li><Link to="/about">About Us</Link></li>
             <li><Link to="/dashboard">Dashboard</Link></li>
-            <li><Link to="/profile">My Profile</Link></li>
+            <li><Link to="/dashboard/profile">My Profile</Link></li>
             <li><Link to="/login">Login</Link></li>
           </ul>
 
@@ -59,11 +61,11 @@ function Footer() {
           <h3>Management</h3>
 
           <ul>
-            <li><Link to="/customers">Customers</Link></li>
-            <li><Link to="/employees">Employees</Link></li>
-            <li><Link to="/products">Products</Link></li>
-            <li><Link to="/orders">Orders</Link></li>
-            <li><Link to="/payments">Payments</Link></li>
+            <li><Link to="/dashboard/customers">Customers</Link></li>
+            <li><Link to="/dashboard/employees">Employees</Link></li>
+            <li><Link to="/dashboard/products">Products</Link></li>
+            <li><Link to="/dashboard/orders">Orders</Link></li>
+            <li><Link to="/dashboard/payments">Payments</Link></li>
           </ul>
 
         </div>
@@ -103,7 +105,7 @@ function Footer() {
 
         <div className="footer-bottom-links">
           <Link to="/about">About</Link>
-          <Link to="/profile">Profile</Link>
+          <Link to="/dashboard/profile">Profile</Link>
           <Link to="/login">Login</Link>
         </div>
 

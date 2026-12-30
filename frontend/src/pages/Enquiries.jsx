@@ -44,7 +44,7 @@ function Enquiries() {
 
   const [enquiries, setEnquiries] = useState(initialEnquiries);
 
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState(() => ({
     name: "",
     email: "",
     phone: "",
@@ -54,7 +54,7 @@ function Enquiries() {
     status: "New",
     date: new Date().toISOString().split("T")[0],
     message: "",
-  });
+  }));
 
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("All");

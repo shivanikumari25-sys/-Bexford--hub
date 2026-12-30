@@ -1,20 +1,15 @@
 
 import React from "react";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext.jsx";
 import "./Navbar.css";
 
 function Navbar({ onMenuClick }) {
   const navigate = useNavigate();
+  const { user } = useAuth();
 
-  let user = {};
-
-  try {
-    user = JSON.parse(localStorage.getItem("user") || "{}");
-  } catch {
-    user = {};
-  }
-
-  const userName = user.name || "Admin";
+  const userName = user?.name || "User";
+  const userRole = user?.role || "Member";
 
   return (
     <header className="navbar">
@@ -47,7 +42,7 @@ function Navbar({ onMenuClick }) {
 
         <button
           className="navbar-notification"
-          onClick={() => navigate("/notifications")}
+          onClick={() => navigate("/dashboard/notifications")}
           aria-label="Notifications"
         >
           🔔
@@ -56,7 +51,7 @@ function Navbar({ onMenuClick }) {
 
         <button
           className="navbar-profile"
-          onClick={() => navigate("/profile")}
+          onClick={() => navigate("/dashboard/profile")}
         >
           <div className="navbar-avatar">
             {userName.charAt(0).toUpperCase()}
@@ -64,7 +59,7 @@ function Navbar({ onMenuClick }) {
 
           <div className="navbar-user-info">
             <strong>{userName}</strong>
-            <span>Administrator</span>
+            <span>{userRole}</span>
           </div>
         </button>
 

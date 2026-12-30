@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import API from "../services/api.js";
 import "./Auth.css";
 
 function Register() {
@@ -9,6 +10,7 @@ function Register() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   const [formData, setFormData] = useState({
     name: "",
@@ -28,48 +30,53 @@ function Register() {
       ...prev,
       [name]: type === "checkbox" ? checked : value,
     }));
+    setError("");
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setError("");
 
     if (formData.password !== formData.confirmPassword) {
-      alert("Password and Confirm Password do not match!");
+      setError("Password and Confirm Password do not match!");
       return;
     }
 
     if (formData.password.length < 8) {
-      alert("Password must contain at least 8 characters.");
+      setError("Password must contain at least 8 characters.");
       return;
     }
 
     if (!formData.terms) {
-      alert("Please accept the Terms and Conditions.");
+      setError("Please accept the Terms and Conditions.");
       return;
     }
 
     try {
       setLoading(true);
 
-      // Backend API integration will be added here.
-
-      console.log("Registration Data:", {
-        name: formData.name,
-        email: formData.email,
-        phone: formData.phone,
-        businessName: formData.businessName,
-        gender: formData.gender,
+      await API.post("/auth/register", {
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        phone: formData.phone.trim(),
         password: formData.password,
       });
 
-      alert("Registration form submitted successfully!");
+      alert("Account created successfully! Please login.");
+      navigate("/login", { replace: true });
 
-      // API success hone ke baad:
-      // navigate("/login");
-
-    } catch (error) {
-      console.error("Registration error:", error);
-      alert("Something went wrong. Please try again.");
+    } catch (err) {
+      console.error("Registration error:", err);
+      if (!err.response && err.code === "ERR_NETWORK") {
+        setError(
+          "Server se connection nahi ho raha. Please backend start karo."
+        );
+      } else {
+        setError(
+          err.response?.data?.message ||
+            "Something went wrong. Please try again."
+        );
+      }
     } finally {
       setLoading(false);
     }
@@ -253,6 +260,11 @@ function Register() {
               </span>
             </label>
           </div>
+          {error && (
+            <div className="login-error" role="alert">
+              {error}
+            </div>
+          )}
           <button
             type="submit"
             className="auth-btn"

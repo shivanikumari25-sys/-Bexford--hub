@@ -2,7 +2,6 @@
 import React, {
   createContext,
   useContext,
-  useEffect,
   useState,
 } from "react";
 
@@ -10,40 +9,34 @@ import "./AuthContext.css";
 
 const AuthContext = createContext(null);
 
+function loadStoredAuth() {
+  try {
+    const savedUser = localStorage.getItem("user");
+    const savedToken = localStorage.getItem("token");
+
+    if (savedUser && savedToken) {
+      return {
+        user: JSON.parse(savedUser),
+        token: savedToken,
+      };
+    }
+
+    localStorage.removeItem("user");
+    localStorage.removeItem("token");
+  } catch (error) {
+    console.error("Unable to load authentication data:", error);
+    localStorage.removeItem("user");
+    localStorage.removeItem("token");
+  }
+
+  return { user: null, token: null };
+}
+
 // AUTH PROVIDER
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null);
-  const [token, setToken] = useState(null);
-  const [loading, setLoading] = useState(true);
-
-  // LOAD SAVED AUTHENTICATION DATA
-  useEffect(() => {
-    try {
-      const savedUser = localStorage.getItem("user");
-      const savedToken = localStorage.getItem("token");
-
-      if (savedUser && savedToken) {
-        setUser(JSON.parse(savedUser));
-        setToken(savedToken);
-      } else {
-        localStorage.removeItem("user");
-        localStorage.removeItem("token");
-      }
-    } catch (error) {
-      console.error(
-        "Unable to load authentication data:",
-        error
-      );
-
-      localStorage.removeItem("user");
-      localStorage.removeItem("token");
-
-      setUser(null);
-      setToken(null);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  const [auth, setAuth] = useState(loadStoredAuth);
+  const { user, token } = auth;
+  const loading = false;
 
   // LOGIN FUNCTION
   const login = (userData, authToken) => {
@@ -55,8 +48,7 @@ export function AuthProvider({ children }) {
 
       localStorage.setItem("token", authToken);
 
-      setUser(userData);
-      setToken(authToken);
+      setAuth({ user: userData, token: authToken });
     } catch (error) {
       console.error("Login storage error:", error);
       throw error;
@@ -68,8 +60,7 @@ export function AuthProvider({ children }) {
     localStorage.removeItem("user");
     localStorage.removeItem("token");
 
-    setUser(null);
-    setToken(null);
+    setAuth({ user: null, token: null });
   };
 
   // AUTHENTICATION STATUS
@@ -87,27 +78,9 @@ export function AuthProvider({ children }) {
 
   return (
     <AuthContext.Provider value={authValue}>
-
-      {loading ? (
-        <div className="auth-loading">
-          <div className="auth-loading-card">
-
-            <div className="auth-loader"></div>
-
-            <h3>Bexford Business Hub</h3>
-
-            <p>
-              Checking your authentication...
-            </p>
-
-          </div>
-        </div>
-      ) : (
-        <div className="auth-content">
-          {children}
-        </div>
-      )}
-
+      <div className="auth-content">
+        {children}
+      </div>
     </AuthContext.Provider>
   );
 }

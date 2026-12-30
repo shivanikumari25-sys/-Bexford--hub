@@ -29,14 +29,6 @@ const DashboardLayout = () => {
         onClose={handleCloseSidebar}
       />
 
-      {/* Mobile Sidebar Overlay */}
-      {isSidebarOpen && (
-        <div
-          className="dashboard-overlay"
-          onClick={handleCloseSidebar}
-        ></div>
-      )}
-
       {/* Main Content */}
       <div className="dashboard-main">
 

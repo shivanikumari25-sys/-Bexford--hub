@@ -21,14 +21,16 @@ const findUser = async (id) => {
 
 // Create user (Admin)
 const createUser = asyncHandler(async (req, res) => {
-    const { name, email, password, role, phone, address } = req.body;
+    const { name, email, password, role, phone, address } = req.body || {};
 
     if (!name || !email || !password) {
         throw new ApiError(400, "Name, email and password are required");
     }
 
+    const normalizedEmail = email.trim().toLowerCase();
+
     const existingUser = await User.findOne({
-        email: email.toLowerCase()
+        email: normalizedEmail
     });
 
     if (existingUser) {
@@ -36,10 +38,10 @@ const createUser = asyncHandler(async (req, res) => {
     }
 
     const user = await User.create({
-        name,
-        email: email.toLowerCase(),
+        name: name.trim(),
+        email: normalizedEmail,
         password,
-        role: role || "User",
+        role: role || "Customer",
         phone,
         address
     });
@@ -53,7 +55,7 @@ const createUser = asyncHandler(async (req, res) => {
 
 // Signup (Public)
 const signUp = asyncHandler(async (req, res) => {
-    const { name, email, password, phone, address } = req.body;
+    const { name, email, password, phone, address } = req.body || {};
 
     if (!name || !email || !password) {
         throw new ApiError(400, "Name, email and password are required");
@@ -63,8 +65,10 @@ const signUp = asyncHandler(async (req, res) => {
         throw new ApiError(400, "Password must be at least 8 characters");
     }
 
+    const normalizedEmail = email.trim().toLowerCase();
+
     const existingUser = await User.findOne({
-        email: email.toLowerCase()
+        email: normalizedEmail
     });
 
     if (existingUser) {
@@ -72,12 +76,12 @@ const signUp = asyncHandler(async (req, res) => {
     }
 
     const user = await User.create({
-        name,
-        email: email.toLowerCase(),
+        name: name.trim(),
+        email: normalizedEmail,
         password,
         phone,
         address,
-        role: "User"
+        role: "Customer"
     });
 
     res.status(201).json({

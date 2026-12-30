@@ -1,25 +1,11 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: "Inter", "Segoe UI", Arial, sans-serif;
-  overflow-x: hidden;
-}
-
 .home-page {
   width: 100%;
   min-height: 100vh;
   background: #f5f8f6;
   overflow: hidden;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
 }
-.navbar {
+.home-page .navbar {
   width: 100%;
   min-height: 82px;
   padding: 18px clamp(20px, 7%, 110px);
@@ -45,20 +31,21 @@ body {
   animation: navbarSlide 0.7s ease;
 }
 
-.navbar h2 {
+.home-page .navbar h2 {
   font-size: clamp(20px, 2vw, 28px);
   font-weight: 800;
   letter-spacing: 0.5px;
   white-space: nowrap;
+  margin: 0;
 }
 
-.navbar div {
+.home-page .navbar div {
   display: flex;
   align-items: center;
   gap: clamp(15px, 2.5vw, 35px);
 }
 
-.navbar a {
+.home-page .navbar a {
   position: relative;
 
   color: #ffffff;
@@ -69,7 +56,7 @@ body {
 
   transition: all 0.3s ease;
 }
-.navbar a::after {
+.home-page .navbar a::after {
   content: "";
   position: absolute;
 
@@ -84,14 +71,14 @@ body {
   transition: width 0.3s ease;
 }
 
-.navbar a:hover {
+.home-page .navbar a:hover {
   color: #f4d35e;
 }
 
-.navbar a:hover::after {
+.home-page .navbar a:hover::after {
   width: 100%;
 }
-.hero {
+.home-page .hero {
   width: 100%;
   min-height: calc(100vh - 82px);
 
@@ -187,7 +174,7 @@ body {
 
   animation: fadeUp 1.1s ease both;
 }
-.primary-btn {
+.home-page .primary-btn {
   display: inline-flex;
 
   justify-content: center;
@@ -220,7 +207,7 @@ body {
   animation: fadeUp 1.3s ease both;
 }
 
-.primary-btn:hover {
+.home-page .primary-btn:hover {
   background: transparent;
 
   color: #ffffff;
@@ -232,7 +219,7 @@ body {
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
 }
 
-.primary-btn:active {
+.home-page .primary-btn:active {
   transform: scale(0.96);
 }
 @keyframes fadeUp {
@@ -273,7 +260,7 @@ body {
   }
 }
 @media (max-width: 1199px) {
-  .navbar {
+  .home-page .navbar {
     padding: 18px 5%;
   }
 
@@ -286,20 +273,20 @@ body {
   }
 }
 @media (max-width: 991px) {
-  .navbar {
+  .home-page .navbar {
     min-height: 75px;
     padding: 18px 4%;
   }
 
-  .navbar h2 {
+  .home-page .navbar h2 {
     font-size: 21px;
   }
 
-  .navbar div {
+  .home-page .navbar div {
     gap: 18px;
   }
 
-  .navbar a {
+  .home-page .navbar a {
     font-size: 14px;
   }
 
@@ -318,7 +305,7 @@ body {
   }
 }
 @media (max-width: 767px) {
-  .navbar {
+  .home-page .navbar {
     flex-direction: column;
     justify-content: center;
 
@@ -327,12 +314,12 @@ body {
     padding: 20px 15px;
   }
 
-  .navbar h2 {
+  .home-page .navbar h2 {
     font-size: 23px;
     text-align: center;
   }
 
-  .navbar div {
+  .home-page .navbar div {
     width: 100%;
 
     display: flex;
@@ -343,7 +330,7 @@ body {
     gap: 12px 22px;
   }
 
-  .navbar a {
+  .home-page .navbar a {
     font-size: 14px;
   }
 
@@ -365,7 +352,7 @@ body {
     margin-bottom: 30px;
   }
 
-  .primary-btn {
+  .home-page .primary-btn {
     min-height: 50px;
     padding: 13px 30px;
     font-size: 15px;
@@ -383,20 +370,20 @@ body {
 }
 
 @media (max-width: 480px) {
-  .navbar {
+  .home-page .navbar {
     padding: 18px 12px;
     gap: 16px;
   }
 
-  .navbar h2 {
+  .home-page .navbar h2 {
     font-size: 20px;
   }
 
-  .navbar div {
+  .home-page .navbar div {
     gap: 12px 17px;
   }
 
-  .navbar a {
+  .home-page .navbar a {
     font-size: 13px;
   }
 
@@ -417,7 +404,7 @@ body {
     margin-bottom: 28px;
   }
 
-  .primary-btn {
+  .home-page .primary-btn {
     width: 100%;
     max-width: 220px;
 
@@ -429,15 +416,15 @@ body {
   }
 }
 @media (max-width: 360px) {
-  .navbar h2 {
+  .home-page .navbar h2 {
     font-size: 18px;
   }
 
-  .navbar div {
+  .home-page .navbar div {
     gap: 10px 14px;
   }
 
-  .navbar a {
+  .home-page .navbar a {
     font-size: 12px;
   }
 
@@ -451,9 +438,9 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  .home-page *,
+  .home-page *::before,
+  .home-page *::after {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

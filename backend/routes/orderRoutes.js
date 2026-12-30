@@ -6,6 +6,7 @@ const {
   getAllOrders,
   getMyOrders,
   getOrderById,
+  assignOrder,
   updateOrderStatus,
   cancelOrder,
 } = require("../controllers/orderController");
@@ -19,7 +20,8 @@ router.post("/", createOrder);
 router.get("/my-orders", getMyOrders);
 router.get("/", authorize("Admin"), getAllOrders);
 router.get("/:id", getOrderById);
-router.put("/:id/status", authorize("Admin"), updateOrderStatus);
+router.put("/:id/assign", authorize("Admin"), assignOrder);
+router.put("/:id/status", authorize("Admin", "Employee"), updateOrderStatus);
 router.put("/:id/cancel", cancelOrder);
 
 module.exports = router;

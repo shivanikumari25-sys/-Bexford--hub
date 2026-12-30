@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
+import API from "../services/api.js";
 import "./Auth.css";
 
 function Login() {
@@ -36,25 +37,10 @@ function Login() {
     setLoading(true);
 
     try {
-      const response = await fetch(
-        "http://localhost:5000/api/auth/login",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            email: formData.email.trim(),
-            password: formData.password,
-          }),
-        }
-      );
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || "Invalid email or password");
-      }
+      const { data } = await API.post("/auth/login", {
+        email: formData.email.trim(),
+        password: formData.password,
+      });
 
       if (!data.token || !data.user) {
         throw new Error("Invalid response from server");
@@ -69,12 +55,16 @@ function Login() {
     } catch (err) {
       console.error("Login error:", err);
 
-      if (err.message === "Failed to fetch") {
+      if (!err.response && err.code === "ERR_NETWORK") {
         setError(
           "Server se connection nahi ho raha. Please backend start karo."
         );
       } else {
-        setError(err.message || "Something went wrong.");
+        setError(
+          err.response?.data?.message ||
+            err.message ||
+            "Invalid email or password"
+        );
       }
     } finally {
       setLoading(false);

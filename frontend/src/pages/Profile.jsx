@@ -1,20 +1,22 @@
 import React, { useState } from "react";
+import { useAuth } from "../context/AuthContext.jsx";
 import "./Profile.css";
 
 const Profile = () => {
+  const { user } = useAuth();
   const [isEditing, setIsEditing] = useState(false);
 
-  const [profile, setProfile] = useState({
-    name: "Shivani Kumari",
-    email: "shivani@example.com",
-    phone: "+91 9876543210",
+  const [profile, setProfile] = useState(() => ({
+    name: user?.name || "Shivani Kumari",
+    email: user?.email || "shivani@example.com",
+    phone: user?.phone || "+91 9876543210",
     businessName: "Bexford Business Hub",
-    role: "Business Admin",
-    address: "Patna, Bihar, India",
+    role: user?.role || "Business Admin",
+    address: user?.address || "Patna, Bihar, India",
     gender: "Female",
     joinedDate: "January 2026",
     bio: "Managing business operations, customers and daily activities."
-  });
+  }));
 
   const [formData, setFormData] = useState(profile);
 
@@ -66,8 +68,8 @@ const Profile = () => {
       return;
     }
 
-    if (passwordData.newPassword.length < 6) {
-      alert("New password must contain at least 6 characters.");
+    if (passwordData.newPassword.length < 8) {
+      alert("New password must contain at least 8 characters.");
       return;
     }
 
@@ -366,7 +368,7 @@ const Profile = () => {
                 value={passwordData.newPassword}
                 onChange={handlePasswordChange}
                 required
-                minLength="6"
+                minLength="8"
               />
             </div>
 
@@ -379,7 +381,7 @@ const Profile = () => {
                 value={passwordData.confirmPassword}
                 onChange={handlePasswordChange}
                 required
-                minLength="6"
+                minLength="8"
               />
             </div>
 

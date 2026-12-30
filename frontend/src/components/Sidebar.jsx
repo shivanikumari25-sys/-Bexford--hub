@@ -1,24 +1,26 @@
 
 import React from "react";
 import { NavLink, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext.jsx";
 import "./Sidebar.css";
 
 const menuItems = [
   { name: "Dashboard", path: "/dashboard", icon: "📊" },
-  { name: "Customers", path: "/customers", icon: "👥" },
-  { name: "Employees", path: "/employees", icon: "🧑‍💼" },
-  { name: "Products", path: "/products", icon: "📦" },
-  { name: "Orders", path: "/orders", icon: "🛒" },
-  { name: "Payments", path: "/payments", icon: "💳" },
-  { name: "Enquiries", path: "/enquiries", icon: "📩" },
-  { name: "Services", path: "/services", icon: "🛠️" },
-  { name: "Tasks", path: "/tasks", icon: "📋" },
-  { name: "Notifications", path: "/notifications", icon: "🔔" },
-  { name: "Profile", path: "/profile", icon: "👤" },
+  { name: "Customers", path: "/dashboard/customers", icon: "👥" },
+  { name: "Employees", path: "/dashboard/employees", icon: "🧑‍💼" },
+  { name: "Products", path: "/dashboard/products", icon: "📦" },
+  { name: "Orders", path: "/dashboard/orders", icon: "🛒" },
+  { name: "Payments", path: "/dashboard/payments", icon: "💳" },
+  { name: "Enquiries", path: "/dashboard/enquiries", icon: "📩" },
+  { name: "Services", path: "/dashboard/services", icon: "🛠️" },
+  { name: "Tasks", path: "/dashboard/tasks", icon: "📋" },
+  { name: "Notifications", path: "/dashboard/notifications", icon: "🔔" },
+  { name: "Profile", path: "/dashboard/profile", icon: "👤" },
 ];
 
 function Sidebar({ isOpen = true, onClose }) {
   const navigate = useNavigate();
+  const { logout } = useAuth();
 
   const handleLogout = () => {
     const confirmLogout = window.confirm(
@@ -26,8 +28,7 @@ function Sidebar({ isOpen = true, onClose }) {
     );
 
     if (confirmLogout) {
-      localStorage.removeItem("token");
-      localStorage.removeItem("user");
+      logout();
       navigate("/login");
       onClose?.();
     }
@@ -70,6 +71,7 @@ function Sidebar({ isOpen = true, onClose }) {
             <NavLink
               key={item.path}
               to={item.path}
+              end={item.path === "/dashboard"}
               onClick={onClose}
               className={({ isActive }) =>
                 `sidebar-link ${isActive ? "active" : ""}`

@@ -34,4 +34,8 @@ app.use("/api/payments", require("./routes/paymentsRoutes"));
 app.use("/api/products", require("./routes/productRoutes"));
 app.use("/api/services", require("./routes/serviceRoutes"));
 app.use("/api/tasks", require("./routes/taskRoutes"));
+
+app.use(notFound);
+app.use(errorHandler);
+
 module.exports = app;

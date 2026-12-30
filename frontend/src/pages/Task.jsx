@@ -121,19 +121,21 @@ const Task = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (formData.status === "Completed") {
-      formData.progress = 100;
-    }
-
-    if (formData.status === "Pending") {
-      formData.progress = 0;
-    }
+    const taskData = {
+      ...formData,
+      progress:
+        formData.status === "Completed"
+          ? 100
+          : formData.status === "Pending"
+          ? 0
+          : formData.progress,
+    };
 
     if (editingId) {
       setTasks((prev) =>
         prev.map((task) =>
           task.id === editingId
-            ? { ...formData, id: editingId }
+            ? { ...taskData, id: editingId }
             : task
         )
       );
@@ -141,7 +143,7 @@ const Task = () => {
       alert("Task updated successfully!");
     } else {
       const newTask = {
-        ...formData,
+        ...taskData,
         id: Date.now()
       };
 

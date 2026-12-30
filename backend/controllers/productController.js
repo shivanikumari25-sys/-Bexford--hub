@@ -35,8 +35,13 @@ const createProduct = asyncHandler(async (req, res) => {
     throw new ApiError(400, "Required product fields are missing");
   }
 
+  const productData = pickFields(req.body);
+  if (req.file?.cloudinaryUrl) {
+    productData.image = req.file.cloudinaryUrl;
+  }
+
   const product = await saveProduct(
-    new Product({ ...pickFields(req.body), createdBy: req.user._id })
+    new Product({ ...productData, createdBy: req.user._id })
   );
 
   res.status(201).json({ success: true, message: "Product created successfully", product });
@@ -57,7 +62,11 @@ const getProductById = asyncHandler(async (req, res) => {
 // Update product (Admin)
 const updateProduct = asyncHandler(async (req, res) => {
   const product = await findProduct(req.params.id);
-  product.set(pickFields(req.body));
+  const productData = pickFields(req.body);
+  if (req.file?.cloudinaryUrl) {
+    productData.image = req.file.cloudinaryUrl;
+  }
+  product.set(productData);
   await saveProduct(product);
 
   res.status(200).json({ success: true, message: "Product updated successfully", product });

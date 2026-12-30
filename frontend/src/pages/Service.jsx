@@ -1,399 +1,412 @@
-
 import React, { useState } from "react";
-import "./Profile.css";
+import "./Service.css";
 
-const Profile = () => {
-  const [isEditing, setIsEditing] = useState(false);
+const initialServices = [
+  {
+    id: 1,
+    name: "Website Development",
+    category: "IT & Software",
+    price: 25000,
+    duration: "4 Weeks",
+    status: "Active",
+    description: "Custom responsive website design and development.",
+  },
+  {
+    id: 2,
+    name: "Digital Marketing",
+    category: "Marketing",
+    price: 15000,
+    duration: "Monthly",
+    status: "Active",
+    description: "SEO, social media management, and ad campaigns.",
+  },
+  {
+    id: 3,
+    name: "Business Consulting",
+    category: "Consulting",
+    price: 8000,
+    duration: "Per Session",
+    status: "Inactive",
+    description: "Strategy and operations guidance for growing teams.",
+  },
+];
 
-  const [profile, setProfile] = useState({
-    name: "Shivani Kumari",
-    email: "shivani@example.com",
-    phone: "+91 9876543210",
-    businessName: "Bexford Business Hub",
-    role: "Business Admin",
-    address: "Patna, Bihar, India",
-    gender: "Female",
-    joinedDate: "January 2026",
-    bio: "Managing business operations, customers and daily activities."
-  });
+const emptyForm = {
+  name: "",
+  category: "IT & Software",
+  price: "",
+  duration: "",
+  status: "Active",
+  description: "",
+};
 
-  const [formData, setFormData] = useState(profile);
+const Service = () => {
+  const [services, setServices] = useState(initialServices);
+  const [formData, setFormData] = useState(emptyForm);
+  const [showForm, setShowForm] = useState(false);
+  const [editingId, setEditingId] = useState(null);
+  const [search, setSearch] = useState("");
+  const [categoryFilter, setCategoryFilter] = useState("All");
+  const [statusFilter, setStatusFilter] = useState("All");
 
-  const [passwordData, setPasswordData] = useState({
-    currentPassword: "",
-    newPassword: "",
-    confirmPassword: ""
+  const activeServices = services.filter((s) => s.status === "Active").length;
+  const inactiveServices = services.filter((s) => s.status === "Inactive").length;
+  const totalValue = services.reduce((sum, s) => sum + Number(s.price || 0), 0);
+
+  const filteredServices = services.filter((service) => {
+    const query = search.toLowerCase();
+    const matchesSearch =
+      service.name.toLowerCase().includes(query) ||
+      service.category.toLowerCase().includes(query) ||
+      service.description.toLowerCase().includes(query);
+
+    const matchesCategory =
+      categoryFilter === "All" || service.category === categoryFilter;
+
+    const matchesStatus =
+      statusFilter === "All" || service.status === statusFilter;
+
+    return matchesSearch && matchesCategory && matchesStatus;
   });
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value
-    }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSave = (e) => {
-    e.preventDefault();
-    setProfile(formData);
-    setIsEditing(false);
-    alert("Profile updated successfully!");
+  const closeForm = () => {
+    setShowForm(false);
+    setEditingId(null);
+    setFormData(emptyForm);
   };
 
-  const handleCancel = () => {
-    setFormData(profile);
-    setIsEditing(false);
-  };
-
-  const handlePasswordChange = (e) => {
-    const { name, value } = e.target;
-
-    setPasswordData((prev) => ({
-      ...prev,
-      [name]: value
-    }));
-  };
-
-  const handlePasswordSubmit = (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (
-      !passwordData.currentPassword ||
-      !passwordData.newPassword ||
-      !passwordData.confirmPassword
-    ) {
-      alert("Please fill all password fields.");
+    if (!formData.name.trim() || formData.price === "" || Number(formData.price) < 0) {
+      alert("Please enter valid service details.");
       return;
     }
 
-    if (passwordData.newPassword.length < 6) {
-      alert("New password must contain at least 6 characters.");
-      return;
+    const serviceData = {
+      ...formData,
+      name: formData.name.trim(),
+      price: Number(formData.price),
+    };
+
+    if (editingId !== null) {
+      setServices((prev) =>
+        prev.map((service) =>
+          service.id === editingId ? { ...serviceData, id: editingId } : service
+        )
+      );
+    } else {
+      setServices((prev) => [{ ...serviceData, id: Date.now() }, ...prev]);
     }
 
-    if (passwordData.newPassword !== passwordData.confirmPassword) {
-      alert("New password and confirm password do not match.");
-      return;
-    }
+    closeForm();
+  };
 
-    alert("Password form validated. Connect your backend to change it.");
-
-    setPasswordData({
-      currentPassword: "",
-      newPassword: "",
-      confirmPassword: ""
+  const handleEdit = (service) => {
+    setFormData({
+      name: service.name,
+      category: service.category,
+      price: service.price,
+      duration: service.duration,
+      status: service.status,
+      description: service.description,
     });
+    setEditingId(service.id);
+    setShowForm(true);
   };
 
-  const initials = profile.name
-    .split(" ")
-    .map((word) => word[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
+  const handleDelete = (id) => {
+    if (window.confirm("Are you sure you want to delete this service?")) {
+      setServices((prev) => prev.filter((service) => service.id !== id));
+    }
+  };
 
   return (
-    <div className="profile-page">
-
-      {/* Page Header */}
-      <div className="profile-header">
+    <div className="service-page">
+      <div className="service-header">
         <div>
-          <p className="profile-breadcrumb">Dashboard / Profile</p>
-          <h1>My Profile</h1>
-          <p className="profile-subtitle">
-            Manage your personal information and account settings.
+          <p className="service-breadcrumb">Dashboard / Services</p>
+          <h1>Service Management</h1>
+          <p className="service-subtitle">
+            Manage all business services, pricing and availability.
           </p>
         </div>
 
-        {!isEditing && (
-          <button
-            className="profile-edit-btn"
-            onClick={() => {
-              setFormData(profile);
-              setIsEditing(true);
-            }}
-          >
-            ✏️ Edit Profile
-          </button>
-        )}
+        <button
+          className="service-add-btn"
+          onClick={() => {
+            setFormData(emptyForm);
+            setEditingId(null);
+            setShowForm(true);
+          }}
+        >
+          + Add New Service
+        </button>
       </div>
 
-      {/* Profile Overview */}
-      <div className="profile-overview">
-
-        <div className="profile-avatar-section">
-          <div className="profile-avatar">
-            {initials}
-          </div>
-
-          <div className="profile-user-info">
-            <h2>{profile.name}</h2>
-            <p>{profile.role}</p>
-            <span className="profile-active-badge">
-              ● Active Account
-            </span>
+      <div className="service-stats">
+        <div className="service-stat-card">
+          <div className="service-stat-icon green">🛠️</div>
+          <div>
+            <p>Total Services</p>
+            <h2>{services.length}</h2>
           </div>
         </div>
 
-        <div className="profile-overview-details">
+        <div className="service-stat-card">
+          <div className="service-stat-icon blue">✓</div>
           <div>
-            <span>Business</span>
-            <strong>{profile.businessName}</strong>
+            <p>Active Services</p>
+            <h2>{activeServices}</h2>
           </div>
+        </div>
 
+        <div className="service-stat-card">
+          <div className="service-stat-icon orange">⏸</div>
           <div>
-            <span>Member Since</span>
-            <strong>{profile.joinedDate}</strong>
+            <p>Inactive Services</p>
+            <h2>{inactiveServices}</h2>
+          </div>
+        </div>
+
+        <div className="service-stat-card">
+          <div className="service-stat-icon yellow">₹</div>
+          <div>
+            <p>Catalog Value</p>
+            <h2>₹{totalValue.toLocaleString("en-IN")}</h2>
           </div>
         </div>
       </div>
 
-      {/* Profile Content */}
-      <div className="profile-content-grid">
-
-        {/* Personal Information */}
-        <div className="profile-card">
-          <div className="profile-card-header">
-            <div>
-              <h3>Personal Information</h3>
-              <p>Your personal and contact details</p>
-            </div>
-            <span className="profile-card-icon">👤</span>
-          </div>
-
-          <form onSubmit={handleSave}>
-            <div className="profile-form-grid">
-
-              <div className="profile-field">
-                <label>Full Name</label>
-                <input
-                  type="text"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  disabled={!isEditing}
-                  required
-                />
+      {showForm && (
+        <div className="service-modal-overlay">
+          <div className="service-form-card">
+            <div className="service-form-header">
+              <div>
+                <h2>{editingId !== null ? "Edit Service" : "Add New Service"}</h2>
+                <p>Enter service information below.</p>
               </div>
-
-              <div className="profile-field">
-                <label>Email Address</label>
-                <input
-                  type="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  disabled={!isEditing}
-                  required
-                />
-              </div>
-
-              <div className="profile-field">
-                <label>Phone Number</label>
-                <input
-                  type="tel"
-                  name="phone"
-                  value={formData.phone}
-                  onChange={handleChange}
-                  disabled={!isEditing}
-                />
-              </div>
-
-              <div className="profile-field">
-                <label>Gender</label>
-                <select
-                  name="gender"
-                  value={formData.gender}
-                  onChange={handleChange}
-                  disabled={!isEditing}
-                >
-                  <option value="Female">Female</option>
-                  <option value="Male">Male</option>
-                  <option value="Other">Other</option>
-                  <option value="Prefer not to say">
-                    Prefer not to say
-                  </option>
-                </select>
-              </div>
-
-              <div className="profile-field">
-                <label>Business Name</label>
-                <input
-                  type="text"
-                  name="businessName"
-                  value={formData.businessName}
-                  onChange={handleChange}
-                  disabled={!isEditing}
-                />
-              </div>
-
-              <div className="profile-field">
-                <label>Role</label>
-                <input
-                  type="text"
-                  name="role"
-                  value={formData.role}
-                  disabled
-                />
-              </div>
-
-              <div className="profile-field full-width">
-                <label>Address</label>
-                <input
-                  type="text"
-                  name="address"
-                  value={formData.address}
-                  onChange={handleChange}
-                  disabled={!isEditing}
-                />
-              </div>
-
-              <div className="profile-field full-width">
-                <label>About Me</label>
-                <textarea
-                  name="bio"
-                  rows="4"
-                  value={formData.bio}
-                  onChange={handleChange}
-                  disabled={!isEditing}
-                />
-              </div>
-
+              <button
+                type="button"
+                className="service-close-btn"
+                onClick={closeForm}
+              >
+                ×
+              </button>
             </div>
 
-            {isEditing && (
-              <div className="profile-form-actions">
+            <form onSubmit={handleSubmit}>
+              <div className="service-form-grid">
+                <div className="service-field">
+                  <label>Service Name *</label>
+                  <input
+                    type="text"
+                    name="name"
+                    placeholder="Enter service name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    required
+                  />
+                </div>
+
+                <div className="service-field">
+                  <label>Category *</label>
+                  <select
+                    name="category"
+                    value={formData.category}
+                    onChange={handleChange}
+                  >
+                    <option value="IT & Software">IT & Software</option>
+                    <option value="Marketing">Marketing</option>
+                    <option value="Consulting">Consulting</option>
+                    <option value="Support">Support</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+
+                <div className="service-field">
+                  <label>Price (₹) *</label>
+                  <input
+                    type="number"
+                    name="price"
+                    min="0"
+                    placeholder="Enter price"
+                    value={formData.price}
+                    onChange={handleChange}
+                    required
+                  />
+                </div>
+
+                <div className="service-field">
+                  <label>Duration</label>
+                  <input
+                    type="text"
+                    name="duration"
+                    placeholder="e.g. 2 Weeks / Monthly"
+                    value={formData.duration}
+                    onChange={handleChange}
+                  />
+                </div>
+
+                <div className="service-field full-width">
+                  <label>Status</label>
+                  <select
+                    name="status"
+                    value={formData.status}
+                    onChange={handleChange}
+                  >
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                  </select>
+                </div>
+
+                <div className="service-field full-width">
+                  <label>Description</label>
+                  <textarea
+                    name="description"
+                    rows="3"
+                    placeholder="Describe this service..."
+                    value={formData.description}
+                    onChange={handleChange}
+                  />
+                </div>
+              </div>
+
+              <div className="service-form-actions">
                 <button
                   type="button"
-                  className="profile-cancel-btn"
-                  onClick={handleCancel}
+                  className="service-cancel-btn"
+                  onClick={closeForm}
                 >
                   Cancel
                 </button>
-
-                <button
-                  type="submit"
-                  className="profile-save-btn"
-                >
-                  Save Changes
+                <button type="submit" className="service-submit-btn">
+                  {editingId !== null ? "Update Service" : "Save Service"}
                 </button>
               </div>
-            )}
-          </form>
-        </div>
-
-        {/* Account Information */}
-        <div className="profile-card account-card">
-          <div className="profile-card-header">
-            <div>
-              <h3>Account Information</h3>
-              <p>Your account details</p>
-            </div>
-            <span className="profile-card-icon">🔐</span>
-          </div>
-
-          <div className="account-info-list">
-            <div className="account-info-item">
-              <span>Account Status</span>
-              <strong className="account-status">Active</strong>
-            </div>
-
-            <div className="account-info-item">
-              <span>Account Type</span>
-              <strong>Administrator</strong>
-            </div>
-
-            <div className="account-info-item">
-              <span>Email</span>
-              <strong>{profile.email}</strong>
-            </div>
-
-            <div className="account-info-item">
-              <span>Joined Date</span>
-              <strong>{profile.joinedDate}</strong>
-            </div>
-
-            <div className="account-info-item">
-              <span>Business</span>
-              <strong>{profile.businessName}</strong>
-            </div>
-          </div>
-
-          <div className="profile-security-note">
-            <span>🛡️</span>
-            <div>
-              <strong>Account Security</strong>
-              <p>
-                Keep your account information updated and use a strong password.
-              </p>
-            </div>
+            </form>
           </div>
         </div>
+      )}
 
+      <div className="service-toolbar">
+        <div className="service-search">
+          <span>⌕</span>
+          <input
+            type="text"
+            placeholder="Search services..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </div>
+
+        <select
+          className="service-filter"
+          value={categoryFilter}
+          onChange={(e) => setCategoryFilter(e.target.value)}
+        >
+          <option value="All">All Categories</option>
+          <option value="IT & Software">IT & Software</option>
+          <option value="Marketing">Marketing</option>
+          <option value="Consulting">Consulting</option>
+          <option value="Support">Support</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <select
+          className="service-filter"
+          value={statusFilter}
+          onChange={(e) => setStatusFilter(e.target.value)}
+        >
+          <option value="All">All Status</option>
+          <option value="Active">Active</option>
+          <option value="Inactive">Inactive</option>
+        </select>
       </div>
 
-      {/* Change Password */}
-      <div className="profile-card password-card">
-        <div className="profile-card-header">
+      <div className="service-table-card">
+        <div className="service-table-heading">
           <div>
-            <h3>Change Password</h3>
-            <p>Update your account password</p>
+            <h2>All Services</h2>
+            <p>View and manage your service offerings.</p>
           </div>
-          <span className="profile-card-icon">🔑</span>
+          <span className="service-count">{filteredServices.length} Services</span>
         </div>
 
-        <form onSubmit={handlePasswordSubmit}>
-          <div className="profile-form-grid">
-
-            <div className="profile-field">
-              <label>Current Password</label>
-              <input
-                type="password"
-                name="currentPassword"
-                placeholder="Enter current password"
-                value={passwordData.currentPassword}
-                onChange={handlePasswordChange}
-                required
-              />
-            </div>
-
-            <div className="profile-field">
-              <label>New Password</label>
-              <input
-                type="password"
-                name="newPassword"
-                placeholder="Enter new password"
-                value={passwordData.newPassword}
-                onChange={handlePasswordChange}
-                required
-                minLength="6"
-              />
-            </div>
-
-            <div className="profile-field">
-              <label>Confirm New Password</label>
-              <input
-                type="password"
-                name="confirmPassword"
-                placeholder="Confirm new password"
-                value={passwordData.confirmPassword}
-                onChange={handlePasswordChange}
-                required
-                minLength="6"
-              />
-            </div>
-
-          </div>
-
-          <button type="submit" className="profile-save-btn password-submit">
-            Update Password
-          </button>
-        </form>
+        <div className="service-table-wrapper">
+          <table className="service-table">
+            <thead>
+              <tr>
+                <th>Service</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Duration</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filteredServices.length > 0 ? (
+                filteredServices.map((service) => (
+                  <tr key={service.id}>
+                    <td>
+                      <div className="service-name-cell">
+                        <strong>{service.name}</strong>
+                        <small>{service.description || "No description"}</small>
+                      </div>
+                    </td>
+                    <td>
+                      <span className="service-category">{service.category}</span>
+                    </td>
+                    <td className="service-price">
+                      ₹{Number(service.price).toLocaleString("en-IN")}
+                    </td>
+                    <td>{service.duration || "—"}</td>
+                    <td>
+                      <span
+                        className={`service-status ${service.status.toLowerCase()}`}
+                      >
+                        {service.status}
+                      </span>
+                    </td>
+                    <td>
+                      <div className="service-actions">
+                        <button
+                          className="service-action-edit"
+                          onClick={() => handleEdit(service)}
+                          title="Edit service"
+                        >
+                          ✎
+                        </button>
+                        <button
+                          className="service-action-delete"
+                          onClick={() => handleDelete(service.id)}
+                          title="Delete service"
+                        >
+                          🗑
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  <td colSpan="6" className="service-empty">
+                    No services found.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
       </div>
-
     </div>
   );
 };
 
-export default Profile;
+export default Service;

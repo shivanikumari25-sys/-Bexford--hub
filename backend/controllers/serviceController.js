@@ -34,8 +34,13 @@ const createService = asyncHandler(async (req, res) => {
     throw new ApiError(400, "Required fields are missing");
   }
 
+  const serviceData = pickFields(req.body);
+  if (req.file?.cloudinaryUrl) {
+    serviceData.image = req.file.cloudinaryUrl;
+  }
+
   const service = await saveService(
-    new Service({ ...pickFields(req.body), createdBy: req.user._id })
+    new Service({ ...serviceData, createdBy: req.user._id })
   );
 
   res.status(201).json({ success: true, message: "Service created successfully", service });
@@ -56,7 +61,11 @@ const getServiceById = asyncHandler(async (req, res) => {
 // Update service (Admin)
 const updateService = asyncHandler(async (req, res) => {
   const service = await findService(req.params.id);
-  service.set(pickFields(req.body));
+  const serviceData = pickFields(req.body);
+  if (req.file?.cloudinaryUrl) {
+    serviceData.image = req.file.cloudinaryUrl;
+  }
+  service.set(serviceData);
   await saveService(service);
 
   res.status(200).json({ success: true, message: "Service updated successfully", service });
