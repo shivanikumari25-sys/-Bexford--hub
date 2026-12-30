@@ -1,0 +1,476 @@
+
+/* =========================================
+   BEXFORD BUSINESS HUB - NAVBAR
+   Advanced Responsive Design
+========================================= */
+
+:root {
+  --navbar-primary: #176b4d;
+  --navbar-primary-light: #e9f5ef;
+  --navbar-text: #344054;
+  --navbar-muted: #8b95a5;
+  --navbar-border: #edf0f2;
+  --navbar-white: #ffffff;
+}
+
+/* MAIN NAVBAR */
+
+.navbar {
+  width: 100%;
+  min-height: 88px;
+  padding: 15px 30px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  border-bottom: 1px solid var(--navbar-border);
+  box-shadow: 0 3px 15px rgba(16, 24, 40, 0.035);
+
+  position: sticky;
+  top: 0;
+  z-index: 900;
+
+  transition: all 0.3s ease;
+}
+
+/* NAVBAR LEFT */
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+}
+
+/* MENU BUTTON */
+
+.navbar-menu-btn {
+  width: 42px;
+  height: 42px;
+  border: 1px solid #e6ece8;
+  border-radius: 10px;
+
+  background: #f7faf8;
+  color: var(--navbar-primary);
+
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.navbar-menu-btn:hover {
+  background: var(--navbar-primary);
+  color: white;
+  border-color: var(--navbar-primary);
+  transform: scale(1.05);
+}
+
+/* WELCOME SECTION */
+
+.navbar-welcome {
+  min-width: 0;
+}
+
+.navbar-welcome h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 750;
+  color: #1d2939;
+  letter-spacing: -0.5px;
+  line-height: 1.4;
+}
+
+.navbar-welcome p {
+  margin: 5px 0 0;
+  color: var(--navbar-muted);
+  font-size: 12px;
+  font-weight: 450;
+}
+
+/* NAVBAR RIGHT */
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  flex-shrink: 0;
+}
+
+/* SEARCH BAR */
+
+.navbar-search {
+  width: 240px;
+  height: 43px;
+  padding: 0 14px;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  background: #f8faf9;
+  border: 1px solid #e9eeeb;
+  border-radius: 10px;
+
+  transition: all 0.3s ease;
+}
+
+.navbar-search:focus-within {
+  background: white;
+  border-color: var(--navbar-primary);
+  box-shadow: 0 0 0 3px rgba(23, 107, 77, 0.09);
+}
+
+.navbar-search span {
+  font-size: 16px;
+  opacity: 0.7;
+}
+
+.navbar-search input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+
+  color: var(--navbar-text);
+  font-size: 12px;
+  font-family: inherit;
+}
+
+.navbar-search input::placeholder {
+  color: #a0a8b5;
+}
+
+/* NOTIFICATION BUTTON */
+
+.navbar-notification {
+  position: relative;
+  width: 43px;
+  height: 43px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #e9eeeb;
+  border-radius: 11px;
+  background: #ffffff;
+
+  font-size: 19px;
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+.navbar-notification:hover {
+  background: var(--navbar-primary-light);
+  border-color: #cce5d7;
+  transform: translateY(-2px);
+}
+
+/* NOTIFICATION DOT */
+
+.notification-dot {
+  position: absolute;
+  top: 8px;
+  right: 9px;
+
+  width: 8px;
+  height: 8px;
+
+  background: #f04438;
+  border: 2px solid white;
+  border-radius: 50%;
+
+  animation: notificationPulse 2s infinite;
+}
+
+@keyframes notificationPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(240, 68, 56, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 0 5px rgba(240, 68, 56, 0);
+  }
+}
+
+/* PROFILE BUTTON */
+
+.navbar-profile {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  padding: 5px 10px 5px 5px;
+
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 12px;
+
+  cursor: pointer;
+  text-align: left;
+
+  transition: all 0.3s ease;
+}
+
+.navbar-profile:hover {
+  background: #f6faf7;
+  border-color: #e6f0e9;
+}
+
+/* AVATAR */
+
+.navbar-avatar {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 12px;
+
+  background: linear-gradient(
+    135deg,
+    #176b4d,
+    #2b9a6b
+  );
+
+  color: white;
+  font-size: 18px;
+  font-weight: 800;
+
+  box-shadow: 0 4px 10px rgba(23, 107, 77, 0.18);
+}
+
+/* USER INFORMATION */
+
+.navbar-user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.navbar-user-info strong {
+  color: #344054;
+  font-size: 12px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.navbar-user-info span {
+  color: #98a2b3;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+/* =========================================
+   LARGE DESKTOP
+========================================= */
+
+@media (min-width: 1440px) {
+  .navbar {
+    min-height: 92px;
+    padding: 18px 35px;
+  }
+
+  .navbar-welcome h2 {
+    font-size: 22px;
+  }
+
+  .navbar-search {
+    width: 280px;
+  }
+
+  .navbar-right {
+    gap: 20px;
+  }
+}
+
+/* =========================================
+   LAPTOP
+========================================= */
+
+@media (min-width: 1025px) and (max-width: 1366px) {
+  .navbar {
+    padding: 14px 22px;
+    min-height: 80px;
+  }
+
+  .navbar-welcome h2 {
+    font-size: 18px;
+  }
+
+  .navbar-search {
+    width: 200px;
+  }
+
+  .navbar-right {
+    gap: 12px;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .navbar {
+    min-height: 76px;
+    padding: 12px 18px;
+    gap: 12px;
+  }
+
+  .navbar-welcome h2 {
+    font-size: 17px;
+  }
+
+  .navbar-welcome p {
+    font-size: 11px;
+  }
+
+  .navbar-search {
+    width: 160px;
+  }
+
+  .navbar-right {
+    gap: 10px;
+  }
+
+  .navbar-user-info strong {
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 767px) {
+  .navbar {
+    min-height: 72px;
+    padding: 10px 14px;
+    gap: 8px;
+  }
+
+  .navbar-left {
+    gap: 10px;
+    flex: 1;
+  }
+
+  .navbar-menu-btn {
+    width: 39px;
+    height: 39px;
+    font-size: 20px;
+  }
+
+  .navbar-welcome h2 {
+    font-size: 14px;
+    letter-spacing: -0.3px;
+  }
+
+  .navbar-welcome p {
+    font-size: 10px;
+    margin-top: 3px;
+  }
+
+  .navbar-right {
+    gap: 8px;
+  }
+
+  .navbar-search {
+    display: none;
+  }
+
+  .navbar-notification {
+    width: 38px;
+    height: 38px;
+    font-size: 17px;
+  }
+
+  .navbar-profile {
+    padding: 3px;
+    gap: 0;
+  }
+
+  .navbar-avatar {
+    width: 37px;
+    height: 37px;
+    font-size: 16px;
+  }
+
+  .navbar-user-info {
+    display: none;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .navbar {
+    padding: 9px 10px;
+  }
+
+  .navbar-left {
+    gap: 7px;
+  }
+
+  .navbar-welcome h2 {
+    font-size: 12px;
+  }
+
+  .navbar-welcome p {
+    font-size: 9px;
+  }
+
+  .navbar-menu-btn {
+    width: 35px;
+    height: 35px;
+  }
+
+  .navbar-right {
+    gap: 5px;
+  }
+
+  .navbar-notification {
+    width: 34px;
+    height: 34px;
+  }
+
+  .navbar-avatar {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.navbar button:focus-visible {
+  outline: 3px solid rgba(23, 107, 77, 0.25);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar,
+  .navbar *,
+  .notification-dot {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,67 @@
+
+/* =========================================
+   BEXFORD BUSINESS HUB
+   PROTECTED ROUTE STYLING
+========================================= */
+
+:root {
+  --protected-primary: #176b4d;
+  --protected-light: #e9f5ef;
+  --protected-bg: #f7f9f8;
+}
+
+/* PROTECTED ROUTE CONTAINER */
+
+.protected-route {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--protected-bg);
+
+  animation: protectedFadeIn 0.4s ease both;
+}
+
+/* ROUTE ANIMATION */
+
+@keyframes protectedFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* SMOOTH CONTENT */
+
+.protected-route > * {
+  max-width: 100%;
+}
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+  .protected-route {
+    min-height: 100vh;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+  .protected-route {
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .protected-route {
+    animation: none;
+  }
+}

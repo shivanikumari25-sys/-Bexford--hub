@@ -1,0 +1,48 @@
+.customers-page {
+  width: 100%;
+}
+
+.customers-page .page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.customers-page h1 {
+  color: #176b4d;
+  font-size: 26px;
+  margin: 0;
+}
+
+.customers-page p {
+  color: #718078;
+  font-size: 14px;
+}
+
+.customer-add-btn {
+  background: #176b4d;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.customer-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid #e5ece7;
+}
+
+.customer-card h3 {
+  color: #176b4d;
+}
+
+@media (max-width: 576px) {
+  .customers-page .page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

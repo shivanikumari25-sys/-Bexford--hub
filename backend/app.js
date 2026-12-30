@@ -1,0 +1,37 @@
+const express = require("express");
+const cors = require("cors");
+
+const {
+  notFound,
+  errorHandler,
+} = require("./middleware/errorMiddleware");
+
+const app = express();
+app.use(
+  cors({
+    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    credentials: true,
+  })
+);
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.get("/", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "Business Management API is running",
+  });
+});
+app.use("/api/auth", require("./routes/authsRoutes"));
+app.use("/api/users", require("./routes/userRoutes"));
+app.use("/api/customers", require("./routes/customersRoutes"));
+app.use("/api/dashboard", require("./routes/dashBoardRoutes"));
+app.use("/api/employees", require("./routes/employeeRoutes"));
+app.use("/api/enquiries", require("./routes/enquiryRoutes"));
+app.use("/api/notifications", require("./routes/notificationRoutes"));
+app.use("/api/orders", require("./routes/orderRoutes"));
+app.use("/api/payments", require("./routes/paymentsRoutes"));
+app.use("/api/products", require("./routes/productRoutes"));
+app.use("/api/services", require("./routes/serviceRoutes"));
+app.use("/api/tasks", require("./routes/taskRoutes"));
+module.exports = app;

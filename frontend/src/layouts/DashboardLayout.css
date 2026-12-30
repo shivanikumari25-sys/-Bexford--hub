@@ -1,0 +1,111 @@
+/* ================================
+   DASHBOARD LAYOUT
+================================ */
+
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background: #f5f8f6;
+  overflow-x: hidden;
+}
+
+/* ================================
+   MAIN CONTENT
+================================ */
+
+.dashboard-main {
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+  margin-left: 265px;
+  display: flex;
+  flex-direction: column;
+  transition: margin-left 0.3s ease;
+}
+
+/* ================================
+   DASHBOARD CONTENT
+================================ */
+
+.dashboard-content {
+  flex: 1;
+  width: 100%;
+  padding: 28px;
+  background: #f5f8f6;
+}
+
+.dashboard-content-inner {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  min-height: calc(100vh - 110px);
+}
+
+/* ================================
+   SIDEBAR OVERLAY
+================================ */
+
+.dashboard-overlay {
+  display: none;
+}
+
+/* ================================
+   LARGE LAPTOP
+================================ */
+
+@media (max-width: 1200px) {
+  .dashboard-main {
+    margin-left: 250px;
+  }
+
+  .dashboard-content {
+    padding: 24px;
+  }
+}
+
+/* ================================
+   TABLET
+================================ */
+
+@media (max-width: 992px) {
+  .dashboard-main {
+    margin-left: 0;
+  }
+
+  .dashboard-content {
+    padding: 22px;
+  }
+
+  .dashboard-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 998;
+  }
+}
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 576px) {
+  .dashboard-content {
+    padding: 15px;
+  }
+
+  .dashboard-content-inner {
+    min-height: calc(100vh - 85px);
+  }
+}
+
+/* ================================
+   SMALL MOBILE
+================================ */
+
+@media (max-width: 375px) {
+  .dashboard-content {
+    padding: 12px;
+  }
+}
