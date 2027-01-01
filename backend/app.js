@@ -6,10 +6,29 @@ const {
   errorHandler,
 } = require("./middleware/errorMiddleware");
 
+const allowedOrigins = Array.from(
+  new Set(
+    [
+      "http://localhost:5173",
+      "https://bexford-hub-frontend.vercel.app",
+      ...(process.env.CLIENT_URL || "").split(","),
+    ]
+      .map((origin) => origin.trim().replace(/\/+$/, ""))
+      .filter(Boolean)
+  )
+);
+
 const app = express();
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    origin: (origin, callback) => {
+      if (!origin) return callback(null, true);
+      const normalized = origin.replace(/\/+$/, "");
+      if (allowedOrigins.includes(normalized)) {
+        return callback(null, true);
+      }
+      return callback(null, false);
+    },
     credentials: true,
   })
 );
